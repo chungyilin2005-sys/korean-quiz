@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>說法階梯｜韓文敬語與半語練習</title>
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#1C2333; --muted:#5B6478; --line:#DCE1EA;
+  --f:#2C4F8C; --p:#1F8A70; --b:#D9486B; --w:#7A6FB0;
+  --gold:#A87A0A; --gold-bg:#FFF1C2; --ok:#1F8A70; --bad:#C8384E; --ok-bg:#E3F4EE; --bad-bg:#FBE6EA;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12151C; --surface:#1B202B; --ink:#E8ECF3; --muted:#9AA3B5; --line:#2C3342;
+    --f:#82A6EA; --p:#4CC3A0; --b:#F07A97; --w:#A99EE0;
+    --gold:#E8B93A; --gold-bg:rgba(232,185,58,.18); --ok:#4CC3A0; --bad:#F07A97; --ok-bg:rgba(76,195,160,.14); --bad-bg:rgba(240,122,151,.14);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12151C; --surface:#1B202B; --ink:#E8ECF3; --muted:#9AA3B5; --line:#2C3342;
+  --f:#82A6EA; --p:#4CC3A0; --b:#F07A97; --w:#A99EE0;
+  --gold:#E8B93A; --gold-bg:rgba(232,185,58,.18); --ok:#4CC3A0; --bad:#F07A97; --ok-bg:rgba(76,195,160,.14); --bad-bg:rgba(240,122,151,.14);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:1rem;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.ko{font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;letter-spacing:.01em}
+mark.hon{background:var(--gold-bg);color:inherit;border-bottom:2px solid var(--gold);padding:0 .08em;border-radius:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--f);outline-offset:2px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-inner{max-width:960px;margin:0 auto;padding:.6rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand .ko{color:var(--b)}
+nav.tabs{display:flex;gap:.25rem;overflow-x:auto;flex:1;scrollbar-width:none}
+nav.tabs a{padding:.35rem .75rem;border-radius:999px;text-decoration:none;color:var(--muted);white-space:nowrap;font-size:.95rem}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+.badge{display:inline-block;min-width:1.4em;padding:0 .35em;margin-left:.25em;border-radius:999px;background:var(--bad);color:#fff;font-size:.75rem;text-align:center;line-height:1.4em}
+
+main{max-width:960px;margin:0 auto;padding:1.5rem 1rem 4rem}
+section.view{display:none}
+section.view.on{display:block}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.3;margin:0 0 .75rem}
+h2{font-size:1.35rem;margin:2rem 0 .6rem}
+h3{font-size:1.1rem;margin:1.4rem 0 .4rem}
+p{max-width:40em}
+.muted{color:var(--muted)}
+
+/* hero ladder */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;padding:1rem 0 2rem}
+.stair{display:flex;flex-direction:column;gap:.6rem}
+.step{display:flex;align-items:baseline;gap:.8rem;border-left:6px solid;padding:.2rem 0 .2rem .9rem;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left}
+.step .ko{font-size:clamp(2rem,6.5vw,3.3rem);line-height:1.2}
+.step small{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.step.f{border-color:var(--f)} .step.f .ko{color:var(--f)}
+.step.p{border-color:var(--p);margin-left:1.6rem} .step.p .ko{color:var(--p)}
+.step.b{border-color:var(--b);margin-left:3.2rem} .step.b .ko{color:var(--b)}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.btn{border:1.5px solid var(--ink);background:var(--ink);color:var(--surface);padding:.55rem 1.1rem;border-radius:10px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:.3rem .8rem;font-size:.9rem}
+
+ol.route{list-style:none;counter-reset:r;padding:0;margin:1rem 0;display:grid;gap:.5rem}
+ol.route li{counter-increment:r;display:flex;gap:.9rem;align-items:flex-start;padding:.8rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+ol.route li::before{content:counter(r);font-weight:700;color:var(--muted);font-size:1.1rem;min-width:1.2em}
+ol.route a{color:var(--ink);font-weight:700}
+
+/* level chips */
+.chip{display:inline-block;font-size:.78rem;padding:.05rem .55rem;border-radius:999px;border:1.5px solid;white-space:nowrap;font-weight:500}
+.chip.f{color:var(--f)} .chip.p{color:var(--p)} .chip.b{color:var(--b)} .chip.w{color:var(--w)}
+.chip.gold{color:var(--gold)}
+
+.say{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:2rem;height:2rem;display:inline-grid;place-items:center;vertical-align:middle;flex:none;padding:0}
+.say svg{width:1rem;height:1rem;fill:var(--muted)}
+.say:hover svg{fill:var(--ink)}
+
+/* guide grid */
+.grid2{display:grid;grid-template-columns:auto 1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);max-width:720px}
+.grid2>div{padding:.7rem .9rem;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.grid2>div:nth-child(3n){border-right:0}
+.grid2>div:nth-last-child(-n+3){border-bottom:0}
+.grid2 .hd{font-weight:700;font-size:.9rem;background:var(--bg)}
+.grid2 .ko{font-size:1.15rem}
+.levels{display:grid;gap:.6rem;max-width:720px}
+.levels>div{background:var(--surface);border:1px solid var(--line);border-left:6px solid;border-radius:10px;padding:.7rem 1rem}
+.levels .f{border-left-color:var(--f)} .levels .p{border-left-color:var(--p)} .levels .b{border-left-color:var(--b)} .levels .w{border-left-color:var(--w)}
+
+/* mode switch */
+.modes{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;margin:.5rem 0 1.2rem}
+.modes button{border:0;background:transparent;padding:.45rem 1.1rem}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+
+/* browse */
+.cards{display:grid;gap:.8rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.card h3{margin:0 0 .5rem;font-size:1.05rem}
+.row{display:flex;align-items:center;gap:.6rem;padding:.25rem 0;flex-wrap:wrap}
+.row .ko{font-size:1.2rem;flex:1;min-width:10em}
+.row .chip{min-width:4.6em;text-align:center}
+.note{font-size:.9rem;color:var(--muted);margin:.4rem 0 0}
+.trap{font-size:.9rem;margin:.4rem 0 0;color:var(--bad)}
+.trap .ko{text-decoration:line-through}
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:.55rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.85rem;color:var(--muted);font-weight:500;background:var(--bg)}
+td .ko{font-size:1.1rem}
+tr:last-child td{border-bottom:0}
+
+/* quiz */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem;max-width:680px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:1rem}
+.progress i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.qmeta{font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between}
+.qprompt{font-size:1.1rem;font-weight:500;margin:.5rem 0}
+.qko{font-size:1.7rem;margin:.4rem 0 .2rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.qzh{color:var(--muted);font-size:.95rem}
+.choices{display:grid;gap:.5rem;margin:1rem 0}
+.choice{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:.7rem .9rem;font-size:1rem}
+.choice.ko{font-size:1.2rem}
+.choice:hover:not(:disabled){border-color:var(--ink)}
+.choice.right{border-color:var(--ok);background:var(--ok-bg)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.choice:disabled{cursor:default}
+.feedback{border-radius:10px;padding:.8rem 1rem;margin-top:.6rem}
+.feedback.ok{background:var(--ok-bg)} .feedback.no{background:var(--bad-bg)}
+.feedback b{display:block;margin-bottom:.2rem}
+.result{text-align:center;padding:1rem 0}
+.result .score{font-size:3rem;font-weight:700}
+
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:1.5rem;text-align:center;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;max-width:90vw;display:none;z-index:20}
+.toast.on{display:block}
+footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font-size:.85rem}
+
+@media (max-width:720px){
+  .hero{grid-template-columns:1fr;gap:1.2rem}
+  .grid2 .ko{font-size:1rem}
+  .step.p{margin-left:1rem} .step.b{margin-left:2rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#home">說法階梯 <span class="ko">말 높이</span></a>
+    <nav class="tabs" aria-label="主選單">
+      <a href="#home">首頁</a>
+      <a href="#guide">說明</a>
+      <a href="#ladder">語體階梯</a>
+      <a href="#vocab">敬語詞</a>
+      <a href="#banmal">半語與縮約</a>
+      <a href="#wrong">錯題本<span class="badge" id="wrongBadge" hidden></span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section class="view" id="v-home">
+    <div class="hero">
+      <div class="stair" aria-label="謝謝的三種說法，點一下可聽發音">
+        <button class="step f" data-say="감사합니다"><span class="ko" lang="ko">감사합니다</span><small>對老闆、面試官</small></button>
+        <button class="step p" data-say="고마워요"><span class="ko" lang="ko">고마워요</span><small>對前輩、店員</small></button>
+        <button class="step b" data-say="고마워"><span class="ko" lang="ko">고마워</span><small>對朋友、家人</small></button>
+      </div>
+      <div>
+        <h1>同一句「謝謝」，韓文有三種說法</h1>
+        <p>韓文會依「你在跟誰說話」換句尾，還會依「句子在講誰」換用詞。看劇、聽歌學到的韓文和課本不一樣，多半就是這個原因。</p>
+        <div class="btnrow">
+          <a class="btn" href="#guide" style="text-decoration:none">先看說明</a>
+          <a class="btn ghost" href="#ladder" style="text-decoration:none">直接開始練</a>
+        </div>
+      </div>
+    </div>
+    <h2>建議的練習順序</h2>
+    <ol class="route">
+      <li><div><a href="#guide">說明</a>：搞懂兩件事——對聽的人客不客氣、對句子裡的人尊不尊敬。5 分鐘看完。</div></li>
+      <li><div><a href="#ladder">語體階梯</a>：同一句話的正式、一般、半語三種版本，練到一看句尾就知道是哪一種。</div></li>
+      <li><div><a href="#vocab">敬語詞</a>：講到長輩時要換掉的詞，例如 <span class="ko">자다 → 주무시다</span>。</div></li>
+      <li><div><a href="#banmal">半語與縮約</a>：劇裡朋友之間的講法，和 <span class="ko">그건、뭘、걔</span> 這類縮寫還原。</div></li>
+      <li><div><a href="#wrong">錯題本</a>：答錯的題目會自動收進來，重練到答對就會移除。</div></li>
+    </ol>
+    <p class="muted">每個韓文句子旁邊的喇叭可以播放發音。金色底線標的是「敬語」部分。</p>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="view" id="v-guide">
+    <h1>為什麼同一個意思有好幾種說法</h1>
+    <p>韓文的「客氣程度」其實是兩個開關，分開運作：</p>
+    <p><b>開關一：對「聽話的人」客不客氣。</b>看句尾。對朋友說 <span class="ko">자고 있어</span>，對老師說 <span class="ko">자고 있어요</span>，差別只在最後有沒有 <span class="ko">요</span>。</p>
+    <p><b>開關二：尊不尊敬「句子裡的主角」。</b>看用詞。如果做這件事的人是長輩，動詞要加 <span class="ko">-시-</span>，或直接換成敬語詞，例如「睡覺」從 <span class="ko">자다</span> 換成 <span class="ko">주무시다</span>。</p>
+    <p>兩個開關各自獨立，所以會出現四種組合。用「（某人）在睡覺」來看：</p>
+    <div class="tbl-wrap">
+    <div class="grid2" role="table" aria-label="兩個開關的四種組合">
+      <div class="hd" role="columnheader">誰在睡？</div><div class="hd" role="columnheader">對朋友說（半語）</div><div class="hd" role="columnheader">對老師說（해요체）</div>
+      <div class="hd" role="rowheader">朋友민수</div>
+      <div><span class="ko" lang="ko">민수 자고 있어</span></div>
+      <div><span class="ko" lang="ko">민수 자고 있어요</span></div>
+      <div class="hd" role="rowheader">奶奶</div>
+      <div><span class="ko" lang="ko">할머니 <mark class="hon">주무시고</mark> <mark class="hon">계셔</mark></span></div>
+      <div><span class="ko" lang="ko">할머니 <mark class="hon">주무시고</mark> <mark class="hon">계세요</mark></span></div>
+    </div>
+    </div>
+    <p>左下角這句最容易讓人卡住：跟朋友講話用半語，但講到奶奶時照樣要用敬語詞。課本常把兩件事混在一起叫「敬語」，看劇時就會覺得對不上。</p>
+    <p class="muted">補充：問句和命令句的「主角」就是聽話的人，所以 <span class="ko">어디 가세요?</span>（您要去哪？）、<span class="ko">드세요</span>（請吃）會同時用到兩個開關。</p>
+
+    <h2>開關一：三種常用語體（加一種書面體）</h2>
+    <div class="levels">
+      <div class="f"><span class="chip f">합쇼체 正式敬語</span><p style="margin:.4rem 0 0">句尾 <span class="ko">-ㅂ니다／-습니다</span>，問句 <span class="ko">-ㅂ니까</span>。劇裡出現在新聞主播、軍隊、面試、偶像得獎感言、職場向上司報告。</p></div>
+      <div class="p"><span class="chip p">해요체 一般敬語</span><p style="margin:.4rem 0 0">句尾帶 <span class="ko">요</span>。日常最常用，對前輩（선배）、店員、剛認識的人都用這個。不知道該用哪種時，用這個最安全。</p></div>
+      <div class="b"><span class="chip b">반말 半語</span><p style="margin:.4rem 0 0">把해요체的 <span class="ko">요</span> 拿掉就差不多是半語。朋友、情侶、家人、對晚輩用。劇中兩人說「我們講半語吧（<span class="ko">말 놓자</span>）」，就代表關係變親近了。</p></div>
+      <div class="w"><span class="chip w">해라체 書面・歌詞</span><p style="margin:.4rem 0 0">句尾 <span class="ko">-ㄴ다／-는다／-다</span>，例如 <span class="ko">사랑한다、간다</span>。出現在書、日記、新聞標題、歌詞，或長輩對小孩說話。本站以瀏覽為主，不出題。</p></div>
+    </div>
+
+    <h2>開關二：尊敬語和謙讓語</h2>
+    <p><b>尊敬語</b>是把對方抬高：<span class="ko">먹다 → 드시다</span>、<span class="ko">집 → 댁</span>、助詞 <span class="ko">가 → 께서</span>。</p>
+    <p><b>謙讓語</b>是把自己放低，效果一樣是表示尊敬：<span class="ko">나 → 저</span>、<span class="ko">우리 → 저희</span>、<span class="ko">주다 → 드리다</span>（給長輩）、<span class="ko">만나다 → 뵙다</span>。偶像常說的 <span class="ko">저희 팀</span>（我們團隊）就是謙讓語。</p>
+    <p>大部分動詞只要加 <span class="ko">-시-</span>（<span class="ko">가다 → 가시다</span>），只有少數常用詞要整個換掉，這些就是「敬語詞」頁面要背的。</p>
+
+    <h2>看劇最常遇到的第三種情況：縮約</h2>
+    <p>口語會把字黏在一起：<span class="ko">저는 → 전</span>、<span class="ko">그것은 → 그건</span>、<span class="ko">무엇을 → 뭘</span>、<span class="ko">그 아이 → 걔</span>。這跟敬語無關，純粹是講快了。字幕和歌詞幾乎都用縮約形，所以查字典常常查不到，「半語與縮約」頁面會練怎麼還原。</p>
+    <div class="btnrow"><a class="btn" href="#ladder" style="text-decoration:none">開始練語體階梯</a></div>
+  </section>
+
+  <!-- LADDER -->
+  <section class="view" id="v-ladder">
+    <h1>語體階梯</h1>
+    <p class="muted">同一句話的三種說法。測驗會考兩種題：看句子判斷語體，以及依情境選出合適的說法。</p>
+    <div class="modes" role="group" aria-label="模式"><button data-mode="browse">瀏覽</button><button data-mode="quiz">測驗</button></div>
+    <div class="pane"></div>
+  </section>
+
+  <!-- VOCAB -->
+  <section class="view" id="v-vocab">
+    <h1>敬語詞</h1>
+    <p class="muted">講到長輩或對長輩說話時要換掉的詞。金色底線就是這一條要記的部分。</p>
+    <div class="modes" role="group" aria-label="模式"><button data-mode="browse">瀏覽</button><button data-mode="quiz">測驗</button></div>
+    <div class="pane"></div>
+  </section>
+
+  <!-- BANMAL -->
+  <section class="view" id="v-banmal">
+    <h1>半語與縮約</h1>
+    <p class="muted">劇裡朋友之間的講法。前半是把해요체改成半語，後半是把縮寫還原成完整寫法。</p>
+    <div class="modes" role="group" aria-label="模式"><button data-mode="browse">瀏覽</button><button data-mode="quiz">測驗</button></div>
+    <div class="pane"></div>
+  </section>
+
+  <!-- WRONG -->
+  <section class="view" id="v-wrong">
+    <h1>錯題本</h1>
+    <p class="muted">答錯的題目會收在這裡。在錯題練習中答對一次，就會從錯題本移除。紀錄只存在這台裝置的瀏覽器裡。</p>
+    <div class="pane"></div>
+  </section>
+</main>
+<footer>發音使用裝置內建的韓語語音，品質依手機或電腦而定。</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ========= 資料 ========= */
+const LV = {
+  f:{name:'합쇼체',zh:'正式敬語'},
+  p:{name:'해요체',zh:'一般敬語'},
+  b:{name:'반말',zh:'半語'},
+  w:{name:'해라체',zh:'書面・歌詞'}
+};
+const LV_RULE = {
+  f:'句尾是 -ㅂ니다／-습니다（問句 -ㅂ니까，命令 -십시오），所以是합쇼체。',
+  p:'句尾帶「요」，所以是해요체。',
+  b:'句尾沒有「요」，也不是 -ㅂ니다，所以是반말。'
+};
+const SCENES = {
+  f:['面試時對面試官說','偶像在頒獎典禮上說','當兵時對長官說','新聞主播播報時說'],
+  p:['對學長姐（선배）說','對店員說','對剛認識的人說','練習生對經紀人說'],
+  b:['對同班好友說','對男女朋友說','對弟弟妹妹說','對從小一起長大的朋友說']
+};
+/* {…} = 敬語部分（金色底線） */
+const LADDER = [
+  {zh:'謝謝', f:'감사합니다', p:'고마워요', b:'고마워', note:'감사해요 也是해요체，比고마워요再客氣一點。'},
+  {zh:'對不起', f:'죄송합니다', p:'미안해요', b:'미안해', note:'죄송해요 比미안해요更客氣，對長輩道歉多用這個。'},
+  {zh:'我愛你', f:'사랑합니다', p:'사랑해요', b:'사랑해', w:'사랑한다', note:'歌詞常見 사랑한다（해라체）。'},
+  {zh:'好久不見', f:'오랜만입니다', p:'오랜만이에요', b:'오랜만이야'},
+  {zh:'我是學生', f:'학생입니다', p:'학생이에요', b:'학생이야', note:'名詞最後有收尾音接 이에요／이야，沒有收尾音接 예요／야。'},
+  {zh:'這是什麼？', f:'이것은 무엇입니까?', p:'이거 뭐예요?', b:'이거 뭐야?', note:'이거＝이것，뭐＝무엇，都是口語縮約。'},
+  {zh:'我去學校', f:'학교에 갑니다', p:'학교에 가요', b:'학교에 가', w:'학교에 간다'},
+  {zh:'好吃', f:'맛있습니다', p:'맛있어요', b:'맛있어', w:'맛있다'},
+  {zh:'我不知道', f:'모르겠습니다', p:'몰라요', b:'몰라', note:'모르다 是르不規則：모르＋아요 → 몰라요。'},
+  {zh:'沒關係', f:'괜찮습니다', p:'괜찮아요', b:'괜찮아'},
+  {zh:'我會努力', f:'열심히 하겠습니다', p:'열심히 할게요', b:'열심히 할게', note:'偶像出道感言最常聽到 하겠습니다。'},
+  {zh:'我知道了', f:'알겠습니다', p:'알겠어요', b:'알겠어', note:'軍隊、職場劇裡回答長官：「알겠습니다!」'},
+  {zh:'我想你', f:'보고 싶습니다', p:'보고 싶어요', b:'보고 싶어', w:'보고 싶다'},
+  {zh:'好累', f:'피곤합니다', p:'피곤해요', b:'피곤해'},
+  {zh:'真的嗎？', f:'정말입니까?', p:'정말이에요?', b:'정말이야?', note:'口語更常說 진짜? ／진짜요?'},
+  {zh:'我喜歡', f:'좋아합니다', p:'좋아해요', b:'좋아해', w:'좋아한다'},
+  {zh:'你好', f:'{안녕하십니까}', p:'{안녕하세요}', b:'안녕', note:'안녕하세요 裡有 -시-，是尊敬聽話的人。'},
+  {zh:'加油', f:'{힘내십시오}', p:'{힘내세요}', b:'힘내', note:'也常說 파이팅（화이팅）。'},
+  {zh:'晚安', f:'안녕히 {주무십시오}', p:'안녕히 {주무세요}', b:'잘 자', note:'對長輩要用 주무시다；잘 자요 只用在同輩或戀人之間。'},
+  {zh:'請多吃點', f:'많이 {드십시오}', p:'많이 {드세요}', b:'많이 먹어', note:'請別人吃，要把 먹다 換成 드시다。'},
+  {zh:'等一下', f:'잠시만 기다려 {주십시오}', p:'잠깐만 기다려 {주세요}', b:'잠깐만 기다려'},
+  {zh:'快點來', f:'빨리 {오십시오}', p:'빨리 {오세요}', b:'빨리 와'},
+  {zh:'要去哪裡？', f:'어디 {가십니까}?', p:'어디 {가세요}?', b:'어디 가?'},
+  {zh:'是誰？', f:'{누구십니까}?', p:'{누구세요}?', b:'누구야?', note:'聽到有人敲門，常問 누구세요?'},
+  {zh:'你叫什麼名字？', f:'{성함}이 어떻게 {되십니까}?', p:'이름이 뭐예요?', b:'이름이 뭐야?', note:'對長輩要用 성함（貴姓大名），對同輩用 이름 就好。'},
+  {zh:'你幾歲？', f:'{연세}가 어떻게 {되십니까}?', p:'나이가 어떻게 {되세요}?', b:'몇 살이야?', note:'對長輩問年紀要用 연세。'},
+  {zh:'我會打電話給您', f:'전화 {드리겠습니다}', p:'전화할게요', b:'전화할게', note:'第一句用謙讓語 드리다，對長輩或客戶說。'},
+  {zh:'奶奶吃飯了嗎？', f:'할머니{께서} {진지} {드셨습니까}?', p:'할머니 {진지} {드셨어요}?', b:'할머니 {진지} {드셨어}?',
+    scenes:{f:'在正式場合向長輩詢問',p:'直接問奶奶本人',b:'對哥哥說（問奶奶吃了沒）'},
+    trap:{text:'할머니 밥 먹었어?',why:'對哥哥可以用半語句尾，但主角是奶奶，還是要用 진지、드시다。'},
+    note:'第三句最重要：句尾是半語（對哥哥），用詞是敬語（尊敬奶奶）。'},
+  {zh:'老師在辦公室', f:'선생님{께서} 교무실에 {계십니다}', p:'선생님 교무실에 {계세요}', b:'선생님 교무실에 {계셔}',
+    scenes:{f:'向校長報告',p:'回答來找老師的家長',b:'對同學說'},
+    trap:{text:'선생님 교무실에 있어',why:'對同學可以用半語，但主角是老師，「在」要用 계시다。'}},
+  {zh:'爸爸在睡覺', f:'아버지{께서} {주무십니다}', p:'아빠 {주무세요}', b:'아빠 {주무셔}',
+    scenes:{f:'正式場合對客人說明',p:'對來家裡的阿姨說',b:'對弟弟說'},
+    trap:{text:'아빠 자',why:'對弟弟用半語沒問題，但主角是爸爸，「睡」要用 주무시다。'}}
+];
+const VOCAB = [
+  {plain:'있다（人在）',hon:'계시다',kind:'尊敬',zh:'在',ex:'할머니는 집에 {계세요}.',exZh:'奶奶在家。',trap:'있어요',note:'「人在某處」才用 계시다。'},
+  {plain:'있다（擁有）',hon:'있으시다',kind:'尊敬',zh:'有',ex:'시간 {있으세요}?',exZh:'您有時間嗎？',trap:'계세요',note:'「擁有」只加 -시-，不能用 계시다，這是常見錯誤。'},
+  {plain:'자다',hon:'주무시다',kind:'尊敬',zh:'睡',ex:'할아버지께서 {주무세요}.',exZh:'爺爺在睡覺。',trap:'자요'},
+  {plain:'먹다',hon:'드시다',kind:'尊敬',zh:'吃',ex:'어머니, 많이 {드세요}.',exZh:'媽，多吃點。',trap:'먹어요',note:'更尊敬的說法是 잡수시다。'},
+  {plain:'마시다',hon:'드시다',kind:'尊敬',zh:'喝',ex:'커피 {드실래요}?',exZh:'要喝咖啡嗎？',trap:'마실래요',note:'吃和喝的敬語都是 드시다。'},
+  {plain:'말하다',hon:'말씀하시다',kind:'尊敬',zh:'說（長輩說）',ex:'선생님께서 {말씀하셨어요}.',exZh:'老師說了。',trap:'말했어요'},
+  {plain:'죽다',hon:'돌아가시다',kind:'尊敬',zh:'過世',ex:'할아버지께서는 작년에 {돌아가셨어요}.',exZh:'爺爺去年過世了。',trap:'죽었어요'},
+  {plain:'아프다',hon:'편찮으시다',kind:'尊敬',zh:'生病、不舒服',ex:'할머니께서 {편찮으세요}.',exZh:'奶奶身體不舒服。',trap:'아파요',note:'講某個部位痛時也可說 아프시다。'},
+  {plain:'집',hon:'댁',kind:'尊敬',zh:'家',ex:'선생님 {댁}이 어디세요?',exZh:'老師家在哪裡？',trap:'집'},
+  {plain:'나이',hon:'연세',kind:'尊敬',zh:'年紀',ex:'할머니, {연세}가 어떻게 되세요?',exZh:'奶奶，您幾歲了？',trap:'나이'},
+  {plain:'이름',hon:'성함',kind:'尊敬',zh:'名字',ex:'{성함}이 어떻게 되세요?',exZh:'請問您貴姓大名？',trap:'이름'},
+  {plain:'밥',hon:'진지',kind:'尊敬',zh:'飯',ex:'할아버지, {진지} 드셨어요?',exZh:'爺爺，您吃飯了嗎？',trap:'밥'},
+  {plain:'생일',hon:'생신',kind:'尊敬',zh:'生日',ex:'내일은 아버지 {생신}이에요.',exZh:'明天是爸爸生日。',trap:'생일'},
+  {plain:'사람',hon:'분',kind:'尊敬',zh:'人、位',ex:'저 {분}은 누구세요?',exZh:'那位是誰？',trap:'사람'},
+  {plain:'말',hon:'말씀',kind:'尊敬',zh:'話',ex:'부모님 {말씀} 잘 들어.',exZh:'要聽爸媽的話。',trap:'말',note:'句尾是半語，但「話」是爸媽說的，所以用 말씀。'},
+  {plain:'이／가',hon:'께서',kind:'尊敬',zh:'主詞助詞',ex:'사장님{께서} 오셨어요.',exZh:'社長來了。',trap:'이'},
+  {plain:'은／는',hon:'께서는',kind:'尊敬',zh:'主題助詞',ex:'할머니{께서는} 부산에 사세요.',exZh:'奶奶住在釜山。',trap:'는'},
+  {plain:'에게／한테',hon:'께',kind:'尊敬',zh:'給（某人）',ex:'선생님{께} 편지를 썼어요.',exZh:'我寫信給老師。',trap:'에게'},
+  {plain:'나',hon:'저',kind:'謙讓',zh:'我',ex:'{저}는 대만 사람이에요.',exZh:'我是台灣人。',trap:'나'},
+  {plain:'내가',hon:'제가',kind:'謙讓',zh:'我（主詞）',ex:'{제가} 할게요.',exZh:'我來做。',trap:'내가'},
+  {plain:'우리',hon:'저희',kind:'謙讓',zh:'我們',ex:'{저희} 팀을 많이 응원해 주세요.',exZh:'請多多支持我們團隊。',trap:'우리',note:'偶像對粉絲常說 저희。不過講自己國家時說 우리나라，不說 저희 나라。'},
+  {plain:'주다',hon:'드리다',kind:'謙讓',zh:'給（給長輩）',ex:'어머니께 꽃을 {드렸어요}.',exZh:'我送花給媽媽。',trap:'줬어요'},
+  {plain:'묻다',hon:'여쭙다',kind:'謙讓',zh:'請教、問',ex:'선생님께 {여쭤} 볼게요.',exZh:'我去問問老師。',trap:'물어'},
+  {plain:'만나다',hon:'뵙다',kind:'謙讓',zh:'見面（見長輩）',ex:'처음 {뵙겠습니다}.',exZh:'初次見面。',trap:'만나겠습니다'},
+  {plain:'데리다',hon:'모시다',kind:'謙讓',zh:'帶（陪長輩）',ex:'할머니를 {모시고} 병원에 갔어요.',exZh:'我陪奶奶去醫院。',trap:'데리고'},
+  {plain:'말하다',hon:'말씀드리다',kind:'謙讓',zh:'說（我對長輩說）',ex:'제가 {말씀드릴게요}.',exZh:'我來向您說明。',trap:'말할게요',note:'長輩說用 말씀하시다，我對長輩說用 말씀드리다。'},
+  {plain:'가다',hon:'가시다',kind:'規則',zh:'去',ex:'어디 {가세요}?',exZh:'您要去哪裡？',trap:'가요'},
+  {plain:'오다',hon:'오시다',kind:'規則',zh:'來',ex:'손님이 {오셨어요}.',exZh:'客人來了。',trap:'왔어요'},
+  {plain:'하다',hon:'하시다',kind:'規則',zh:'做',ex:'아버지는 은행에서 일을 {하세요}.',exZh:'爸爸在銀行工作。',trap:'해요'},
+  {plain:'보다',hon:'보시다',kind:'規則',zh:'看',ex:'이 드라마 {보셨어요}?',exZh:'您看過這部劇嗎？',trap:'봤어요'}
+];
+const BANMAL = [
+  {p:'가요',b:'가',zh:'去'},
+  {p:'먹었어요',b:'먹었어',zh:'吃了'},
+  {p:'학생이에요',b:'학생이야',zh:'是學生',traps:['학생이어','학생이'],note:'이에요 → 이야，不是單純拿掉요。'},
+  {p:'가수예요',b:'가수야',zh:'是歌手',traps:['가수여','가수예'],note:'예요 → 야。'},
+  {p:'네',b:'응',zh:'是、嗯',note:'也可以說 어。'},
+  {p:'아니요',b:'아니',zh:'不是'},
+  {p:'안녕하세요',b:'안녕',zh:'你好'},
+  {p:'고마워요',b:'고마워',zh:'謝謝'},
+  {p:'주세요',b:'줘',zh:'給我',traps:['주세','주어요'],note:'주세요 裡有 -시-，改半語要變成 줘（주어）。'},
+  {p:'드세요',b:'먹어',zh:'吃吧',traps:['드셔'],note:'對朋友說「你吃」，敬語詞要換回 먹다。드셔 是對朋友講「長輩在吃」時用的。'},
+  {p:'갈까요?',b:'갈까?',zh:'要去嗎？'},
+  {p:'할게요',b:'할게',zh:'我來做'},
+  {p:'좋아요',b:'좋아',zh:'好、喜歡'},
+  {p:'뭐예요?',b:'뭐야?',zh:'是什麼？'},
+  {p:'저는',b:'나는',zh:'我（主題）',traps:['저'],note:'改半語時，代名詞 저 也要換回 나。'},
+  {p:'제가',b:'내가',zh:'我（主詞）',traps:['저가','나가'],note:'나＋가 一定變成 내가。'},
+  {p:'저희',b:'우리',zh:'我們'},
+  {p:'괜찮아요',b:'괜찮아',zh:'沒關係'},
+  {p:'아니에요',b:'아니야',zh:'不是的'},
+  {p:'잠깐만요',b:'잠깐만',zh:'等一下'},
+  {p:'사랑해요',b:'사랑해',zh:'我愛你'},
+  {p:'어디예요?',b:'어디야?',zh:'在哪裡？'}
+];
+const CONTRACT = [
+  {c:'전',full:'저는',ex:'전 괜찮아요.',exZh:'我沒關係。'},
+  {c:'난',full:'나는',ex:'난 몰라.',exZh:'我不知道。'},
+  {c:'넌',full:'너는',ex:'넌 어때?',exZh:'你覺得呢？'},
+  {c:'그건',full:'그것은',ex:'그건 아니야.',exZh:'那不是。'},
+  {c:'이건',full:'이것은',ex:'이건 뭐야?',exZh:'這是什麼？'},
+  {c:'이거',full:'이것',ex:'이거 먹어.',exZh:'吃這個。'},
+  {c:'뭐',full:'무엇',ex:'뭐 해?',exZh:'在幹嘛？'},
+  {c:'뭘',full:'무엇을',ex:'뭘 봐?',exZh:'看什麼看？'},
+  {c:'날',full:'나를',ex:'날 믿어.',exZh:'相信我。'},
+  {c:'널',full:'너를',ex:'널 좋아해.',exZh:'我喜歡你。'},
+  {c:'거예요',full:'것이에요',ex:'내일 갈 거예요.',exZh:'我明天會去。'},
+  {c:'게',full:'것이',ex:'제일 좋은 게 뭐야?',exZh:'最好的是哪個？'},
+  {c:'걸',full:'것을',ex:'몰랐던 걸 알게 됐어.',exZh:'知道了原本不知道的事。'},
+  {c:'거야',full:'것이야',ex:'끝까지 사랑할 거야.',exZh:'我會愛你到最後。'},
+  {c:'거 같아',full:'것 같아',ex:'비 올 거 같아.',exZh:'好像要下雨了。'},
+  {c:'잖아',full:'지 않아',ex:'알잖아.',exZh:'你明明知道嘛。',note:'縮成 잖아 後多了「你也知道吧」的語氣。'},
+  {c:'얘',full:'이 아이',ex:'얘 누구야?',exZh:'這傢伙是誰？'},
+  {c:'걔',full:'그 아이',ex:'걔 진짜 웃겨.',exZh:'那傢伙真的很好笑。'},
+  {c:'쟤',full:'저 아이',ex:'쟤 왜 저래?',exZh:'那個人怎麼那樣？'},
+  {c:'어딨어',full:'어디 있어',ex:'너 어딨어?',exZh:'你在哪？'},
+  {c:'어떡해',full:'어떻게 해',ex:'어떡해!',exZh:'怎麼辦！'},
+  {c:'그럼',full:'그러면',ex:'그럼 내일 봐.',exZh:'那明天見。'},
+  {c:'근데',full:'그런데',ex:'근데 왜?',exZh:'可是為什麼？'},
+  {c:'그치',full:'그렇지',ex:'맛있지, 그치?',exZh:'好吃吧，對吧？'},
+  {c:'니가',full:'네가',ex:'니가 뭔데?',exZh:'你算什麼？',note:'네가 和 내가 發音太像，口語常說成 니가。'},
+  {c:'됐어',full:'되었어',ex:'됐어, 그만해.',exZh:'夠了，別說了。'}
+];
+LADDER.forEach((x,i)=>x.id='L'+i);
+VOCAB.forEach((x,i)=>x.id='V'+i);
+BANMAL.forEach((x,i)=>x.id='B'+i);
+CONTRACT.forEach((x,i)=>x.id='C'+i);
+const BY = {ladder:LADDER, vocab:VOCAB, bm:BANMAL, ct:CONTRACT};
+
+/* ========= 工具 ========= */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const markup = s=>esc(s).replace(/\{([^}]*)\}/g,'<mark class="hon">$1</mark>');
+const plain = s=>String(s).replace(/[{}]/g,'');
+const shuffle = a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+const say = s=>`<button class="say" data-say="${esc(plain(s))}" aria-label="播放發音">${SPK}</button>`;
+const ko = s=>`<span class="ko" lang="ko">${markup(s)}</span>`;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3500)}
+
+/* ========= 發音 ========= */
+let koVoice=null;
+function loadVoices(){ if(!('speechSynthesis' in window))return; const v=speechSynthesis.getVoices(); koVoice=v.find(x=>/^ko/i.test(x.lang))||null; }
+if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text){
+  if(!('speechSynthesis' in window)){toast('這個瀏覽器不支援語音播放。');return}
+  loadVoices();
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR'; u.rate=.9; if(koVoice)u.voice=koVoice;
+  speechSynthesis.speak(u);
+  if(!koVoice) toast('找不到韓語語音。可在手機或電腦的語言設定中加入韓語語音。');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]'); if(b){e.preventDefault();speak(b.dataset.say)}});
+
+/* ========= 錯題本 ========= */
+const WKEY='kq:wrong';
+function getWrong(){try{return JSON.parse(localStorage.getItem(WKEY))||{}}catch(e){return {}}}
+function setWrong(o){try{localStorage.setItem(WKEY,JSON.stringify(o))}catch(e){} updateBadge()}
+function addWrong(k){const o=getWrong();o[k]=(o[k]||0)+1;setWrong(o)}
+function removeWrong(k){const o=getWrong();delete o[k];setWrong(o)}
+function updateBadge(){const n=Object.keys(getWrong()).length;const b=$('#wrongBadge');b.hidden=!n;b.textContent=n}
+
+/* ========= 出題 ========= */
+function qLadder(c){
+  const key='ladder:'+c.id;
+  const lv=pick(['f','p','b']);
+  if(Math.random()<.45){
+    return {key, prompt:'這句是哪一種語體？', ko:c[lv], zh:c.zh,
+      choices:['f','p','b'].map(l=>({text:`${LV[l].name}（${LV[l].zh}）`,ok:l===lv})),
+      explain:LV_RULE[lv]+(c.note?' '+c.note:''), answerKo:c[lv]};
+  }
+  const scene=(c.scenes&&c.scenes[lv])||pick(SCENES[lv]);
+  let opts=['f','p','b'].map(l=>({ko:c[l],ok:l===lv}));
+  if(c.trap) opts.push({ko:c.trap.text,ok:false});
+  let ex=`這個情境要用${LV[lv].name}。`+(c.trap?' 陷阱選項「'+c.trap.text+'」：'+c.trap.why:'')+(c.note?' '+c.note:'');
+  return {key, prompt:`${scene}「${c.zh}」，哪一句最合適？`, choices:shuffle(opts), explain:ex, answerKo:c[lv]};
+}
+function qVocab(v){
+  const key='vocab:'+v.id;
+  const others=VOCAB.filter(x=>x!==v);
+  if(Math.random()<.45){
+    const kindWord=v.kind==='規則'?'敬語':v.kind;
+    const ds=shuffle([...new Set(others.map(x=>x.hon))].filter(h=>h!==v.hon)).slice(0,3);
+    return {key, prompt:`「${v.plain}」（${v.zh}）的${kindWord}說法是？`,
+      choices:shuffle([{ko:v.hon,ok:true},...ds.map(d=>({ko:d,ok:false}))]),
+      explain:`${v.plain} → ${v.hon}（${v.kind}）。`+(v.note?' '+v.note:''), answerKo:v.ex};
+  }
+  const target=v.ex.match(/\{([^}]*)\}/)[1];
+  const blank=v.ex.replace(/\{[^}]*\}/,'＿＿');
+  const pool=shuffle([...new Set(others.map(x=>x.ex.match(/\{([^}]*)\}/)[1]))].filter(t=>t!==target&&t!==v.trap)).slice(0,2);
+  const opts=[{ko:target,ok:true},{ko:v.trap,ok:false},...pool.map(t=>({ko:t,ok:false}))];
+  return {key, prompt:'空格填哪一個最得體？', ko:blank, zh:v.exZh, choices:shuffle(opts),
+    explain:`${v.plain} → ${v.hon}（${v.kind}）。選「${v.trap}」雖然文法上說得通，但不夠尊敬。`+(v.note?' '+v.note:''), answerKo:v.ex};
+}
+function qBanmal(x){
+  const key='bm:'+x.id;
+  const traps=(x.traps||[]).slice(0,2);
+  const fill=shuffle(BANMAL.filter(y=>y!==x).map(y=>y.b)).filter(b=>b!==x.b&&!traps.includes(b)).slice(0,3-traps.length);
+  return {key, prompt:'改成對朋友說的半語：', ko:x.p, zh:x.zh,
+    choices:shuffle([{ko:x.b,ok:true},...traps.map(t=>({ko:t,ok:false})),...fill.map(t=>({ko:t,ok:false}))]),
+    explain:`${x.p} → ${x.b}。`+(x.note?' '+x.note:' 拿掉句尾的요就是半語。'), answerKo:x.b};
+}
+function qContract(x){
+  const key='ct:'+x.id;
+  const rev=Math.random()<.35;
+  const field=rev?'c':'full';
+  const ds=shuffle(CONTRACT.filter(y=>y!==x).map(y=>y[field])).slice(0,3);
+  return {key, prompt:rev?`「${x.full}」在劇裡常縮成？`:`「${x.c}」還原成完整寫法是？`,
+    ko:x.ex, zh:x.exZh,
+    choices:shuffle([{ko:x[field],ok:true},...ds.map(d=>({ko:d,ok:false}))]),
+    explain:`${x.c} ＝ ${x.full}。`+(x.note?' '+x.note:''), answerKo:x.ex};
+}
+const GEN={ladder:qLadder, vocab:qVocab, bm:qBanmal, ct:qContract};
+function makeQuestion(key){const [m,id]=key.split(':');const item=BY[m].find(x=>x.id===id);return item?GEN[m](item):null}
+function buildRound(keys,n=10){return shuffle(keys).slice(0,n).map(makeQuestion).filter(Boolean)}
+const MODULE_KEYS={
+  ladder:()=>LADDER.map(x=>'ladder:'+x.id),
+  vocab:()=>VOCAB.map(x=>'vocab:'+x.id),
+  banmal:()=>[...BANMAL.map(x=>'bm:'+x.id),...CONTRACT.map(x=>'ct:'+x.id)]
+};
+
+/* ========= 測驗介面 ========= */
+function runQuiz(pane, keys, opts={}){
+  const qs=buildRound(keys, opts.n||10);
+  let i=0, score=0;
+  const render=()=>{
+    if(i>=qs.length){
+      pane.innerHTML=`<div class="quiz result"><div class="score">${score} / ${qs.length}</div>
+        <p>${score===qs.length?'全對。可以換下一個單元，或再刷一輪鞏固。':'答錯的題目已收進錯題本。'}</p>
+        <div class="btnrow" style="justify-content:center"><button class="btn" data-act="again">再一輪</button><a class="btn ghost" href="#wrong" style="text-decoration:none">看錯題本</a></div></div>`;
+      $('[data-act="again"]',pane).onclick=()=>runQuiz(pane,keys,opts);
+      return;
+    }
+    const q=qs[i];
+    pane.innerHTML=`<div class="quiz">
+      <div class="progress"><i style="width:${i/qs.length*100}%"></i></div>
+      <div class="qmeta"><span>第 ${i+1} 題，共 ${qs.length} 題</span><span>答對 ${score}</span></div>
+      <div class="qprompt">${esc(q.prompt)}</div>
+      ${q.ko?`<div class="qko">${ko(q.ko.includes('＿＿')?q.ko:q.ko)}${q.ko.includes('＿＿')?'':say(q.ko)}</div>`:''}
+      ${q.zh?`<div class="qzh">${esc(q.zh)}</div>`:''}
+      <div class="choices">${q.choices.map((c,j)=>`<button class="choice${c.ko?' ko':''}" data-j="${j}" ${c.ko?'lang="ko"':''}>${c.ko?esc(plain(c.ko)):esc(c.text)}</button>`).join('')}</div>
+      <div class="fb"></div></div>`;
+    pane.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{
+      const j=+btn.dataset.j, ok=q.choices[j].ok;
+      pane.querySelectorAll('.choice').forEach((b,k)=>{b.disabled=true; if(q.choices[k].ok)b.classList.add('right')});
+      if(!ok) btn.classList.add('wrong');
+      if(ok){score++; if(opts.onCorrect)opts.onCorrect(q.key)} else addWrong(q.key);
+      $('.fb',pane).innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ok?'答對了':'再想想'}</b>
+        <div class="row" style="padding:0 0 .3rem">${ko(q.answerKo)}${say(q.answerKo)}</div>${esc(q.explain)}</div>
+        <div class="btnrow"><button class="btn" data-act="next">${i+1<qs.length?'下一題':'看結果'}</button></div>`;
+      if(q.answerKo) speak(plain(q.answerKo));
+      const nx=$('[data-act="next"]',pane); nx.focus(); nx.onclick=()=>{i++;render()};
+    });
+  };
+  render();
+}
+
+/* ========= 瀏覽介面 ========= */
+function browseLadder(){
+  return `<div class="cards">${LADDER.map(c=>`<div class="card"><h3>${esc(c.zh)}</h3>
+    ${['f','p','b','w'].filter(l=>c[l]).map(l=>`<div class="row"><span class="chip ${l}">${LV[l].name}</span>${ko(c[l])}${say(c[l])}</div>`).join('')}
+    ${c.trap?`<p class="trap">常見錯誤：<span class="ko" lang="ko">${esc(c.trap.text)}</span>　${esc(c.trap.why)}</p>`:''}
+    ${c.note?`<p class="note">${esc(c.note)}</p>`:''}</div>`).join('')}</div>`;
+}
+function browseVocab(){
+  const groups=[['尊敬','尊敬語：抬高對方'],['謙讓','謙讓語：放低自己'],['規則','規則型：只要加 -시-']];
+  return groups.map(([k,t])=>`<h2>${t}</h2><div class="tbl-wrap"><table><thead><tr><th>原本</th><th>敬語</th><th>例句</th></tr></thead><tbody>
+    ${VOCAB.filter(v=>v.kind===k).map(v=>`<tr><td><span class="ko" lang="ko">${esc(v.plain)}</span><br><span class="muted">${esc(v.zh)}</span></td>
+      <td><span class="ko" lang="ko">${esc(v.hon)}</span></td>
+      <td><div class="row" style="padding:0">${ko(v.ex)}${say(v.ex)}</div><span class="muted">${esc(v.exZh)}</span>${v.note?`<p class="note">${esc(v.note)}</p>`:''}</td></tr>`).join('')}
+    </tbody></table></div>`).join('');
+}
+function browseBanmal(){
+  return `<h2>해요체 → 반말</h2><p class="muted">大原則：拿掉句尾的요。表格裡標註的是例外或要特別注意的地方。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>해요체</th><th>반말</th><th>意思／注意</th></tr></thead><tbody>
+  ${BANMAL.map(x=>`<tr><td><div class="row" style="padding:0">${ko(x.p)}${say(x.p)}</div></td><td><div class="row" style="padding:0">${ko(x.b)}${say(x.b)}</div></td><td>${esc(x.zh)}${x.note?`<p class="note">${esc(x.note)}</p>`:''}</td></tr>`).join('')}
+  </tbody></table></div>
+  <h2>口語縮約</h2><p class="muted">字幕和歌詞常見的縮寫，左邊是劇裡聽到的，右邊是完整寫法。</p>
+  <div class="tbl-wrap"><table><thead><tr><th>縮約</th><th>完整</th><th>例句</th></tr></thead><tbody>
+  ${CONTRACT.map(x=>`<tr><td><span class="ko" lang="ko" style="font-size:1.15rem">${esc(x.c)}</span></td><td><span class="ko" lang="ko">${esc(x.full)}</span></td>
+    <td><div class="row" style="padding:0">${ko(x.ex)}${say(x.ex)}</div><span class="muted">${esc(x.exZh)}</span>${x.note?`<p class="note">${esc(x.note)}</p>`:''}</td></tr>`).join('')}
+  </tbody></table></div>`;
+}
+const BROWSE={ladder:browseLadder, vocab:browseVocab, banmal:browseBanmal};
+
+function setupModule(name){
+  const sec=$('#v-'+name), pane=$('.pane',sec);
+  const setMode=m=>{
+    sec.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
+    if(m==='browse') pane.innerHTML=BROWSE[name]();
+    else runQuiz(pane, MODULE_KEYS[name]());
+  };
+  sec.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  setMode('browse');
+}
+
+function renderWrong(){
+  const pane=$('#v-wrong .pane'); const w=getWrong(); const keys=Object.keys(w).filter(k=>makeQuestion(k));
+  if(!keys.length){pane.innerHTML=`<div class="empty">目前沒有錯題。到任一單元按「測驗」開始練習。</div>`;return}
+  const label=k=>{const [m,id]=k.split(':');const x=BY[m].find(y=>y.id===id);
+    if(m==='ladder')return {t:'語體階梯',ko:x.p,zh:x.zh};
+    if(m==='vocab')return {t:'敬語詞',ko:x.ex,zh:`${x.plain} → ${x.hon}`};
+    if(m==='bm')return {t:'半語',ko:x.b,zh:`${x.p} → ${x.b}`};
+    return {t:'縮約',ko:x.ex,zh:`${x.c} ＝ ${x.full}`};};
+  pane.innerHTML=`<div class="btnrow" style="margin-bottom:1rem"><button class="btn" data-act="drill">練習這些錯題（${keys.length} 題）</button><button class="btn ghost small" data-act="clear">清空錯題本</button></div>
+    <div class="cards">${keys.map(k=>{const l=label(k);return `<div class="card"><div class="row"><span class="chip gold">${l.t}</span>${ko(l.ko)}${say(l.ko)}<span class="muted" style="font-size:.85rem">錯 ${w[k]} 次</span></div><p class="note">${esc(l.zh)}</p></div>`}).join('')}</div>`;
+  $('[data-act="drill"]',pane).onclick=()=>runQuiz(pane,keys,{n:keys.length,onCorrect:removeWrong});
+  $('[data-act="clear"]',pane).onclick=()=>{if(confirm('確定要清空錯題本嗎？')){setWrong({});renderWrong()}};
+}
+
+/* ========= 路由 ========= */
+const VIEWS=['home','guide','ladder','vocab','banmal','wrong'];
+let built={};
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  VIEWS.forEach(n=>$('#v-'+n).classList.toggle('on',n===v));
+  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(['ladder','vocab','banmal'].includes(v)&&!built[v]){setupModule(v);built[v]=true}
+  if(v==='wrong')renderWrong();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+updateBadge(); route();
+</script>
+</body>
+</html>
