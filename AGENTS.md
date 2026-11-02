@@ -34,11 +34,13 @@ CLAUDE.md         只指向本檔
 | `/* ========= 工具 ========= */` | `esc`、`markup`、`plain`、`shuffle`（Fisher–Yates）、`pick`、`say`、`ko`、`toast` |
 | `/* ========= 發音 ========= */` | Web Speech API，`speak()`，找不到韓語語音時以 toast 提示 |
 | `/* ========= 錯題本 ========= */` | `getWrong`、`addWrong`、`removeWrong`、`updateBadge` |
+| `/* ========= 學習紀錄 ========= */` | 每日目標、連續天數、掌握進度、週報、備份（見第 5-1 節） |
 | `/* ========= 出題 ========= */` | `qLadder`、`qVocab`、`qBanmal`、`qContract`、`makeQuestion`、`buildRound`、`MODULE_KEYS` |
 | `/* ========= 測驗介面 ========= */` | `runQuiz(pane, keys, opts)` |
 | `/* ========= 瀏覽介面 ========= */` | `browseLadder`、`browseVocab`、`browseBanmal`、`setupModule`、`renderWrong` |
 | `/* ========= 路由 ========= */` | 以網址 `#hash` 切換畫面：`home`、`guide`、`ladder`、`vocab`、`banmal`、`wrong` |
 
+- 另有 `#report`（學習週報）、`#backup`（備份／還原）兩個畫面，不在選單上，從首頁的按鈕進入。
 - 點擊發音：任何帶 `data-say` 屬性的元素，由 document 層級的監聽器統一處理。
 - 題目物件：`{key, prompt, ko?, zh?, choices:[{ko|text, ok}], explain, answerKo}`。`key` 格式為 `模組:id`，模組代號 `ladder`、`vocab`、`bm`（半語轉換）、`ct`（縮約）。
 - 每輪 10 題，從模組全部項目洗牌後取前 10 個，每個項目隨機產生一種題型。
@@ -76,7 +78,19 @@ id 由陣列索引自動產生（`L0`、`V3`…）。**在陣列中間插入或�
 ## 5. localStorage
 
 - 鍵：`kq:wrong`，值為 `{ "模組:id": 答錯次數 }`。在錯題練習中答對一次即移除。
-- 本站與 `vocab-quiz` 同在 `chungyilin2005-sys.github.io` 網域下，**localStorage 是共用的**。本站一律使用 `kq:` 前綴，不可使用 `vq:`、`gp:`（vocab-quiz 使用中）。
+- 其他鍵：`kq:log`（每日題數）、`kq:seen`（答對過的項目）、`kq:name`（週報姓名），見 5-1。
+- 本站與 `vocab-quiz` 同在 `chungyilin2005-sys.github.io` 網域下，**localStorage 是共用的**。本站一律使用 `kq:` 前綴，不可使用 `vq:`、`gp:`、`study:`（vocab-quiz 使用中）。
+
+## 5-1. 激勵制度（2026-11，比照 vocab-quiz）
+
+- 每日題數：`kq:log`，`{ "YYYY-MM-DD": { 模組代號: [作答題數, 答對題數] } }`，日期用裝置本地時間，模組代號 `ladder`、`vocab`、`bm`、`ct`。`runQuiz` 每答一題由 `logAnswer()` 記一筆，錯題練習也算。
+- **不寫進 vocab-quiz 的 `study:log`**：vocab-quiz 首頁會把 `study:log` 裡所有題庫加總，寫進去會灌到英文網站的每日題數與週報。兩站的連續天數各算各的。
+- 每日目標 `DAILY_GOAL = 20`（兩輪）。連續天數規則 `streakInfo()` 與 vocab-quiz 相同：每 7 天內可休息 1 天（`REST_GAP`），今天還沒過完不算休息。
+- 已掌握：`kq:seen`（`{ "模組:id": 1 }`）中、而且目前不在 `kq:wrong` 裡的項目。因為錯題答對一次就移除，掌握數累積得比 vocab-quiz 快；第二期改錯題規則時會自動變嚴格。顯示在首頁和各單元標題下方（`.mast[data-src]`）。
+- 首頁 `#study`：今日題數、連續天數、最近 5 週日曆、四個模組的掌握進度。測驗結果頁顯示 `goalLine()`。
+- 週報 `#report`：本週／上週，可複製文字。姓名存在 `kq:name`。
+- 備份 `#backup`：`{ app:'說法階梯', type:'kq-backup', v:1, exported, data }`，含 `BACKUP_KEYS`（`kq:log`、`kq:seen`、`kq:name`、`kq:wrong`）。還原一律合併：同一天同一模組取題數較多者，錯題取次數較多者，掌握取聯集，姓名只在本機沒填時帶入。vocab-quiz 的備份檔（`type:'study-backup'`）會被拒絕並提示到英文網站還原。
+- 不做積分、排行榜（理由同 vocab-quiz）。
 
 ## 6. 不可破壞的設計決策
 
@@ -90,6 +104,7 @@ id 由陣列索引自動產生（`L0`、`V3`…）。**在陣列中間插入或�
 | 作答後自動朗讀正確答案 | 敬語句尾聽到才記得住 |
 | 洗牌用 Fisher–Yates | `sort(() => Math.random() - 0.5)` 分布不均 |
 | 配色全部用 CSS 變數，含深色模式 | 新增元素沿用 `--f`、`--p`、`--b`、`--w`、`--gold` 等變數，不要寫死顏色 |
+| 激勵紀錄用 `kq:log`，不共用 `study:log` | 共用會讓韓文題數灌進英文網站的每日目標與週報 |
 | 해라체只瀏覽、不出題 | 第一期聚焦口語三語體；해라체規則不同，第三期再處理 |
 
 ## 7. 修改後的檢查
@@ -97,7 +112,7 @@ id 由陣列索引自動產生（`L0`、`V3`…）。**在陣列中間插入或�
 1. 程式語法：把 `index.html` 的 `<script>` 內容存成 .js，跑 `node --check`。
 2. 題庫：`node tools/check.mjs`，必須顯示「通過」。它會檢查每題剛好一個正解、選項不重複、選項 3–4 個、`{…}` 成對、敬語詞例句剛好一個標記、陷阱不等於正解。
 3. 韓文內容：新增或修改的句子，請在回報時列出，提醒 Billy 抽查（可用 Naver 韓語辭典查例句）。AI 產生的敬語搭配偶有錯誤。
-4. 實際操作：三個單元各跑一輪測驗、故意答錯幾題，確認錯題本徽章數字增加、錯題練習答對後會移除。
+4. 實際操作：三個單元各跑一輪測驗、故意答錯幾題，確認錯題本徽章數字增加、錯題練習答對後會移除；回首頁確認今日題數、日曆、掌握進度有更新，週報數字正確，備份後清空再還原一次。
 5. 版面：手機寬度（約 390px）和桌機各看一次，含深色模式；確認韓文字型正常顯示（不是方塊或替代字）。
 
 ## 8. 部署注意

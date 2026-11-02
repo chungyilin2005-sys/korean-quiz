@@ -137,6 +137,61 @@ tr:last-child td{border-bottom:0}
 .result{text-align:center;padding:1rem 0}
 .result .score{font-size:3rem;font-weight:700}
 
+.goal{font-size:.92rem;color:var(--muted);margin:.8rem auto 0}
+
+/* study：每日目標、連續天數、掌握進度、週報、備份 */
+.study{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1.5rem}
+.study h2{margin:0 0 .6rem;font-size:1.1rem}
+.today{display:flex;gap:1rem;align-items:center}
+.tnum{flex:none;min-width:5rem;text-align:center;line-height:1.1}
+.tnum b{display:block;font-size:2.4rem}
+.tnum small{color:var(--muted);font-size:.85rem}
+.tinfo{flex:1;min-width:0}
+.tline{margin:0 0 .35rem;font-weight:500}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--ink);border-radius:99px}
+.streak{margin:.45rem 0 0;font-size:.92rem;color:var(--muted)}
+.streak b{color:var(--ink);font-size:1.05rem}
+.rest{font-size:.85rem;color:var(--muted);margin:.6rem 0 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:1rem;max-width:22rem}
+.cal .h{font-size:.75rem;color:var(--muted);text-align:center}
+.cal .d{aspect-ratio:1;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.75rem;color:var(--muted)}
+.cal .d.part{background:var(--line);color:var(--ink)}
+.cal .d.done{background:var(--ink);border-color:var(--ink);color:var(--surface);font-weight:700}
+.cal .d.today{outline:2px solid var(--f);outline-offset:1px}
+.cal .d.fut{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.78rem;color:var(--muted);margin:.5rem 0 0;max-width:none}
+.legend i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;border:1.5px solid var(--line);vertical-align:-.1rem;margin-right:.3rem}
+.legend i.done{background:var(--ink);border-color:var(--ink)}
+.legend i.part{background:var(--line)}
+.mast{display:grid;gap:.3rem;margin:.2rem 0 1rem;max-width:30rem}
+.study .mast{margin:1rem 0 0}
+.mrow{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted)}
+.mrow .mname{min-width:4.5em}
+.mbar{flex:1;max-width:10rem;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.mbar span{display:block;height:100%;background:var(--ink);border-radius:99px}
+.rep,.bk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;max-width:680px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.5rem 0}
+.who input{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:.35rem .6rem;width:11rem;min-height:40px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{white-space:nowrap;background:none;border:0;padding:.35rem .9rem;min-height:40px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface);font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.kpi div{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .4rem;text-align:center;line-height:1.2}
+.kpi b{display:block;font-size:1.5rem}
+.kpi small{font-size:.78rem;color:var(--muted)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:.5rem 0 1rem}
+.week div{border:1.5px solid var(--line);border-radius:8px;text-align:center;padding:.3rem 0;font-size:.78rem;line-height:1.3}
+.week div b{display:block;font-size:1rem}
+.week div.done{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.week div.part{background:var(--line)}
+.week div.fut{color:var(--muted);border-style:dashed}
+.rep table{font-size:.92rem}
+.rep td.n,.rep th.n{text-align:right;font-variant-numeric:tabular-nums}
+.stamp{font-size:.8rem;color:var(--muted);margin-top:.75rem}
+.bk textarea{width:100%;min-height:6rem;font:inherit;font-size:.85rem;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:.5rem}
+.bk h3{font-size:1rem;margin:1.25rem 0 .25rem}
+
 .empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:1.5rem;text-align:center;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(1rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;max-width:90vw;display:none;z-index:20}
 .toast.on{display:block}
@@ -168,6 +223,7 @@ footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font
 <main>
   <!-- HOME -->
   <section class="view" id="v-home">
+    <div class="study" id="study"></div>
     <div class="hero">
       <div class="stair" aria-label="謝謝的三種說法，點一下可聽發音">
         <button class="step f" data-say="감사합니다"><span class="ko" lang="ko">감사합니다</span><small>對老闆、面試官</small></button>
@@ -237,6 +293,7 @@ footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font
   <section class="view" id="v-ladder">
     <h1>語體階梯</h1>
     <p class="muted">同一句話的三種說法。測驗會考兩種題：看句子判斷語體，以及依情境選出合適的說法。</p>
+    <div class="mast" data-src="ladder"></div>
     <div class="modes" role="group" aria-label="模式"><button data-mode="browse">瀏覽</button><button data-mode="quiz">測驗</button></div>
     <div class="pane"></div>
   </section>
@@ -245,6 +302,7 @@ footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font
   <section class="view" id="v-vocab">
     <h1>敬語詞</h1>
     <p class="muted">講到長輩或對長輩說話時要換掉的詞。金色底線就是這一條要記的部分。</p>
+    <div class="mast" data-src="vocab"></div>
     <div class="modes" role="group" aria-label="模式"><button data-mode="browse">瀏覽</button><button data-mode="quiz">測驗</button></div>
     <div class="pane"></div>
   </section>
@@ -253,9 +311,16 @@ footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font
   <section class="view" id="v-banmal">
     <h1>半語與縮約</h1>
     <p class="muted">劇裡朋友之間的講法。前半是把해요체改成半語，後半是把縮寫還原成完整寫法。</p>
+    <div class="mast" data-src="bm ct"></div>
     <div class="modes" role="group" aria-label="模式"><button data-mode="browse">瀏覽</button><button data-mode="quiz">測驗</button></div>
     <div class="pane"></div>
   </section>
+
+  <!-- REPORT -->
+  <section class="view" id="v-report"><div class="pane"></div></section>
+
+  <!-- BACKUP -->
+  <section class="view" id="v-backup"><div class="pane"></div></section>
 
   <!-- WRONG -->
   <section class="view" id="v-wrong">
@@ -450,6 +515,250 @@ function addWrong(k){const o=getWrong();o[k]=(o[k]||0)+1;setWrong(o)}
 function removeWrong(k){const o=getWrong();delete o[k];setWrong(o)}
 function updateBadge(){const n=Object.keys(getWrong()).length;const b=$('#wrongBadge');b.hidden=!n;b.textContent=n}
 
+/* ========= 學習紀錄 ========= */
+/* 每日題數 kq:log：{ "YYYY-MM-DD": { 模組代號: [作答題數, 答對題數] } }，日期用裝置本地時間，模組代號 ladder／vocab／bm／ct。
+   答對過的項目 kq:seen：{ "模組:id": 1 }。已掌握＝答對過、而且目前不在錯題本裡。
+   不可用 vocab-quiz 的 study:log：同網域共用 localStorage，寫進去會灌到英文網站的每日題數。 */
+const DAILY_GOAL=20;   // 每日目標題數（兩輪）
+const REST_GAP=7;      // 每 7 天內可以休息 1 天，連續天數不中斷
+const LOG_KEY='kq:log', SEEN_KEY='kq:seen', NAME_KEY='kq:name';
+const SRC=[['ladder','語體階梯'],['vocab','敬語詞'],['bm','半語轉換'],['ct','口語縮約']];
+const BACKUP_KEYS=[LOG_KEY,SEEN_KEY,NAME_KEY,WKEY];
+const DAY_RE=/^\d{4}-\d{2}-\d{2}$/;
+const WD='日一二三四五六';
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+};
+const pad=n=>String(n).padStart(2,'0');
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const md=d=>`${d.getMonth()+1}/${d.getDate()}`;
+const mdw=d=>`${md(d)}（${WD[d.getDay()]}）`;
+const pct=(ok,n)=>n?Math.round(ok/n*100)+'%':'—';
+const mondayOf=d=>addDays(d,-((d.getDay()+6)%7));
+const stamp=()=>{const n=new Date();return `${n.getFullYear()}/${n.getMonth()+1}/${n.getDate()} ${pad(n.getHours())}:${pad(n.getMinutes())}`};
+
+function logAnswer(key,ok){
+  const src=key.split(':')[0], log=store.get(LOG_KEY,{}), k=dayKey();
+  const day=log[k]||(log[k]={}), r=day[src]||(day[src]=[0,0]);
+  r[0]++; if(ok)r[1]++;
+  store.set(LOG_KEY,log);
+  if(ok){const s=store.get(SEEN_KEY,{});s[key]=1;store.set(SEEN_KEY,s)}
+}
+function dayTotal(log,k){return Object.values(log[k]||{}).reduce((s,r)=>[s[0]+(+r[0]||0),s[1]+(+r[1]||0)],[0,0])}
+// 由最早的紀錄往後掃：達標的日子 +1；沒達標的日子算休息，
+// 兩個休息日相距不到 7 天就中斷。今天還沒達標時不算休息（今天還沒過完）。規則與 vocab-quiz 相同。
+function streakInfo(log){
+  const today=new Date(), tk=dayKey(today);
+  const keys=Object.keys(log).filter(k=>DAY_RE.test(k)).sort();
+  let cur=0, best=0, lastRest=null;
+  if(keys.length){
+    for(let d=parseDay(keys[0]);dayKey(d)<=tk;d=addDays(d,1)){
+      const k=dayKey(d);
+      if(dayTotal(log,k)[0]>=DAILY_GOAL)cur++;
+      else if(k!==tk){
+        if(cur===0)lastRest=null;
+        else if(lastRest&&Math.round((d-lastRest)/864e5)<REST_GAP){cur=0;lastRest=null}
+        else lastRest=d;
+      }
+      best=Math.max(best,cur);
+    }
+  }
+  // 休息日用掉後，到哪一天之前不能再休息
+  const restUntil=cur&&lastRest&&Math.round((today-lastRest)/864e5)<REST_GAP?addDays(lastRest,REST_GAP):null;
+  return {cur,best,restUntil};
+}
+function mastered(src){
+  const seen=store.get(SEEN_KEY,{}), w=getWrong(), ids=BY[src].map(x=>src+':'+x.id);
+  return [ids.filter(k=>seen[k]&&!w[k]).length, ids.length];
+}
+const srcName=src=>SRC.find(x=>x[0]===src)[1];
+const mastHTML=srcs=>srcs.map(src=>{const [m,t]=mastered(src);
+  return `<div class="mrow"><span class="mname">${srcName(src)}</span><span class="mbar" aria-hidden="true"><span style="width:${m/t*100}%"></span></span><span>已掌握 ${m}／${t}</span></div>`}).join('');
+function renderMast(){document.querySelectorAll('.mast[data-src]').forEach(el=>el.innerHTML=mastHTML(el.dataset.src.split(' ')))}
+function goalLine(){
+  const log=store.get(LOG_KEY,{}), n=dayTotal(log,dayKey())[0], {cur}=streakInfo(log);
+  return n>=DAILY_GOAL?`今天已練 ${n} 題，達成每日目標・連續達標 ${cur} 天`:`今天已練 ${n}／${DAILY_GOAL} 題，再 ${DAILY_GOAL-n} 題就達標`;
+}
+
+function renderStudy(){
+  const log=store.get(LOG_KEY,{}), today=new Date(), tk=dayKey(today);
+  const n=dayTotal(log,tk)[0], {cur,best,restUntil}=streakInfo(log), left=DAILY_GOAL-n;
+  // 日曆：最近 5 週，週一開頭
+  const start=addDays(mondayOf(today),-28);
+  let cells='';
+  for(let i=0;i<35;i++){
+    const d=addDays(start,i), k=dayKey(d), c=dayTotal(log,k)[0];
+    const cls=k>tk?'fut':c>=DAILY_GOAL?'done':c?'part':'';
+    cells+=`<span class="d ${cls}${k===tk?' today':''}" title="${md(d)}：${c} 題"${k>tk?' aria-hidden="true"':` aria-label="${md(d)} 練了 ${c} 題"`}>${d.getDate()}</span>`;
+  }
+  $('#study').innerHTML=`<h2>今天的練習</h2>
+    <div class="today">
+      <div class="tnum"><b>${n}</b><small>／${DAILY_GOAL} 題</small></div>
+      <div class="tinfo">
+        <p class="tline">${left>0?(n?`今天再 ${left} 題就達標`:`今天的目標：${DAILY_GOAL} 題（兩輪）`):'今天已達成目標'}</p>
+        <div class="pbar" role="progressbar" aria-label="今日進度" aria-valuemin="0" aria-valuemax="${DAILY_GOAL}" aria-valuenow="${Math.min(n,DAILY_GOAL)}"><span style="width:${Math.min(100,n/DAILY_GOAL*100)}%"></span></div>
+        <p class="streak">連續達標 <b>${cur}</b> 天${best>cur?`・最長 ${best} 天`:''}</p>
+      </div>
+    </div>
+    ${restUntil?`<p class="rest">這 7 天內已休息過一天，${md(addDays(restUntil,-1))} 以前每天都要達標，連續天數才不會中斷。</p>`:''}
+    <div class="cal" aria-label="最近 5 週練習日曆">${[...'一二三四五六日'].map(w=>`<span class="h" aria-hidden="true">${w}</span>`).join('')}${cells}</div>
+    <p class="legend"><span><i class="done"></i>達成 ${DAILY_GOAL} 題</span><span><i class="part"></i>有練習</span><span><i></i>沒練習</span><span>每 7 天內可以休息 1 天，連續天數不中斷</span></p>
+    <div class="mast">${mastHTML(SRC.map(x=>x[0]))}</div>
+    <p class="legend">已掌握＝答對過、而且目前不在錯題本裡。答錯會回到錯題本，掌握數也會減少。</p>
+    <div class="btnrow"><a class="btn ghost small" href="#report" style="text-decoration:none">學習週報</a><a class="btn ghost small" href="#backup" style="text-decoration:none">備份／還原紀錄</a></div>`;
+}
+
+let weekOffset=0;
+function weekData(){
+  const log=store.get(LOG_KEY,{}), tk=dayKey();
+  const mon=addDays(mondayOf(new Date()),weekOffset*7);
+  const days=[], bySrc={};
+  let n=0, ok=0, doneDays=0;
+  for(let i=0;i<7;i++){
+    const d=addDays(mon,i), k=dayKey(d), t=dayTotal(log,k);
+    days.push({d,n:t[0],fut:k>tk});
+    n+=t[0]; ok+=t[1]; if(t[0]>=DAILY_GOAL)doneDays++;
+    for(const [src,r] of Object.entries(log[k]||{})){const b=bySrc[src]||(bySrc[src]=[0,0]);b[0]+=+r[0]||0;b[1]+=+r[1]||0}
+  }
+  const mast=SRC.map(([id,nm])=>[nm,...mastered(id)]).filter(x=>x[1]);
+  return {mon,sun:addDays(mon,6),days,bySrc,n,ok,doneDays,mast,wrongN:Object.keys(getWrong()).length,...streakInfo(log)};
+}
+function reportText(w){
+  return [
+    `【說法階梯・韓文學習週報】${store.get(NAME_KEY,'')||'（未填姓名）'}`,
+    `期間：${mdw(w.mon)}–${mdw(w.sun)}`,
+    `達成每日目標（${DAILY_GOAL} 題）：${w.doneDays}／7 天`,
+    `本週共練 ${w.n} 題，正確率 ${pct(w.ok,w.n)}`,
+    `目前連續達標 ${w.cur} 天（最長 ${w.best} 天）`,
+    `每日題數：${w.days.map(x=>`${WD[x.d.getDay()]} ${x.fut?'—':x.n}`).join('、')}`,
+    `各單元：${SRC.filter(([id])=>w.bySrc[id]).map(([id,nm])=>`${nm} ${w.bySrc[id][0]} 題（${pct(w.bySrc[id][1],w.bySrc[id][0])}）`).join('、')||'無'}`,
+    `掌握進度：${w.mast.map(([nm,m,t])=>`${nm} ${m}／${t}`).join('、')||'尚無'}`,
+    `目前錯題本：${w.wrongN} 題`,
+    `產生時間：${stamp()}`
+  ].join('\n');
+}
+function renderReport(){
+  const w=weekData();
+  const rows=SRC.filter(([id])=>w.bySrc[id]).map(([id,nm])=>`<tr><td>${nm}</td><td class="n">${w.bySrc[id][0]} 題</td><td class="n">${pct(w.bySrc[id][1],w.bySrc[id][0])}</td></tr>`).join('');
+  $('#v-report .pane').innerHTML=`<div class="rep">
+    <a href="#home">‹ 回首頁</a>
+    <h1 style="font-size:1.4rem;margin:.4rem 0 .25rem">學習週報</h1>
+    <div class="who"><label for="stuName">姓名</label><input id="stuName" value="${esc(store.get(NAME_KEY,''))}" placeholder="姓名" maxlength="30" autocomplete="off"></div>
+    <div class="who"><span class="seg" role="group" aria-label="選擇週次">
+      <button data-act="week" data-off="0" aria-pressed="${weekOffset===0}">本週</button><button data-act="week" data-off="-1" aria-pressed="${weekOffset===-1}">上週</button>
+    </span><span>${mdw(w.mon)}–${mdw(w.sun)}</span></div>
+    <div class="kpi">
+      <div><b>${w.doneDays}<small>／7</small></b><small>達標天數</small></div>
+      <div><b>${w.n}</b><small>本週題數</small></div>
+      <div><b>${pct(w.ok,w.n)}</b><small>正確率</small></div>
+    </div>
+    <div class="week">${w.days.map(x=>`<div class="${x.fut?'fut':x.n>=DAILY_GOAL?'done':x.n?'part':''}">${WD[x.d.getDay()]}<b>${x.fut?'—':x.n}</b></div>`).join('')}</div>
+    <p>每日目標 ${DAILY_GOAL} 題・目前連續達標 <b>${w.cur}</b> 天（最長 ${w.best} 天）</p>
+    ${rows?`<div class="tbl-wrap"><table><thead><tr><th>單元</th><th class="n">題數</th><th class="n">正確率</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p>這週還沒有練習紀錄。</p>'}
+    <p>掌握進度：${w.mast.map(([nm,m,t])=>`${nm} ${m}／${t}`).join('、')||'尚無'}</p>
+    <p>目前錯題本：${w.wrongN} 題</p>
+    <p class="stamp">產生時間：${stamp()}</p>
+    <div class="btnrow"><button class="btn" data-act="copyrep">複製文字</button></div>
+    <p class="legend">可以把這個畫面截圖，或按「複製文字」貼到 LINE。</p>
+  </div>`;
+}
+function renderBackup(){
+  $('#v-backup .pane').innerHTML=`<div class="bk">
+    <a href="#home">‹ 回首頁</a>
+    <h1 style="font-size:1.4rem;margin:.4rem 0 .25rem">備份／還原紀錄</h1>
+    <p class="legend">練習紀錄、掌握進度和錯題本只存在這個瀏覽器。換手機、換電腦或清除瀏覽資料前，先下載備份檔；到新裝置打開這一頁再還原。還原是「合併」，不會刪掉新裝置上已有的紀錄。</p>
+    <h3>備份</h3>
+    <div class="btnrow" style="margin-top:.25rem"><button class="btn" data-act="download">下載備份檔</button><button class="btn ghost" data-act="copybk">複製備份文字</button></div>
+    <h3>還原</h3>
+    <div class="btnrow" style="margin-top:.25rem"><button class="btn ghost" data-act="pickfile">選擇備份檔</button></div>
+    <p class="legend">或把備份文字貼在下面：</p>
+    <textarea id="bkText" aria-label="貼上備份文字" spellcheck="false"></textarea>
+    <div class="btnrow" style="margin-top:.5rem"><button class="btn ghost" data-act="restoretext">用貼上的文字還原</button></div>
+    <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+  </div>`;
+}
+function backupObject(){
+  const data={};
+  for(const k of BACKUP_KEYS){const v=store.get(k,undefined);if(v!==undefined)data[k]=v}
+  return {app:'說法階梯',type:'kq-backup',v:1,exported:new Date().toISOString(),data};
+}
+function restore(text){
+  let obj;
+  try{obj=JSON.parse(String(text).trim())}catch(e){alert('讀不懂這份備份：內容不是完整的備份文字或備份檔。');return}
+  if(obj&&obj.type==='study-backup'){alert('這是「學測英文單字練習」的備份，請到那個網站還原。');return}
+  if(!obj||obj.type!=='kq-backup'||typeof obj.data!=='object'||!obj.data){alert('這不是說法階梯的學習紀錄備份。');return}
+  const d=obj.data, isObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  const inLog=isObj(d[LOG_KEY])?d[LOG_KEY]:{}, days=Object.keys(inLog).filter(k=>DAY_RE.test(k));
+  const inWrong=isObj(d[WKEY])?d[WKEY]:{};
+  const when=obj.exported?new Date(obj.exported):null;
+  if(!confirm(`這份備份${when&&!isNaN(when)?`（${when.getFullYear()}/${when.getMonth()+1}/${when.getDate()} 建立）`:''}有 ${days.length} 天的練習紀錄、錯題 ${Object.keys(inWrong).length} 題。\n會和這台裝置現有的紀錄合併，不會刪除任何紀錄。要還原嗎？`))return;
+  // 練習紀錄：同一天同一單元取題數較多的那筆，重複還原也不會重複累加
+  const log=store.get(LOG_KEY,{});
+  for(const k of days){
+    if(!isObj(inLog[k]))continue;
+    for(const src of Object.keys(inLog[k])){
+      const r=inLog[k][src];
+      if(!Array.isArray(r)||!(r[0]>=0)||!(r[1]>=0))continue;
+      const mine=log[k]&&log[k][src];
+      if(!mine||(+mine[0]||0)<+r[0])(log[k]||(log[k]={}))[src]=[Math.floor(+r[0]),Math.min(Math.floor(+r[1]),Math.floor(+r[0]))];
+    }
+  }
+  // 錯題本：同一題取答錯次數較多者；掌握紀錄：聯集
+  const w=getWrong();
+  for(const k of Object.keys(inWrong))if(+inWrong[k]>0)w[k]=Math.max(w[k]||0,Math.floor(+inWrong[k]));
+  const seen=store.get(SEEN_KEY,{});
+  if(isObj(d[SEEN_KEY]))for(const k of Object.keys(d[SEEN_KEY]))seen[k]=1;
+  if(!store.get(NAME_KEY,'')&&typeof d[NAME_KEY]==='string')store.set(NAME_KEY,d[NAME_KEY].slice(0,30));
+  store.set(SEEN_KEY,seen); setWrong(w);
+  const saved=store.set(LOG_KEY,log);
+  alert(saved?'還原完成。':'瀏覽器不允許儲存（可能是無痕模式），還原沒有成功。');
+  location.hash='#home';
+}
+async function copyText(text,btn){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ok=document.execCommand('copy')}catch(e2){ok=false}
+    ta.remove();
+  }
+  if(!ok){prompt('無法自動複製，請手動複製以下內容：',text);return}
+  const old=btn.textContent; btn.textContent='已複製'; setTimeout(()=>{btn.textContent=old},2000);
+}
+['#v-report','#v-backup'].forEach(s=>{
+  $(s).addEventListener('click',e=>{
+    const t=e.target.closest('[data-act]'); if(!t)return;
+    switch(t.dataset.act){
+      case 'week': weekOffset=+t.dataset.off||0; renderReport(); break;
+      case 'copyrep': copyText(reportText(weekData()),t); break;
+      case 'copybk': copyText(JSON.stringify(backupObject()),t); break;
+      case 'download':{
+        const name=store.get(NAME_KEY,'').replace(/[\\/:*?"<>|\s]+/g,'');
+        const url=URL.createObjectURL(new Blob([JSON.stringify(backupObject(),null,1)],{type:'application/json'}));
+        const a=document.createElement('a');
+        a.href=url; a.download=`說法階梯備份${name?'_'+name:''}_${dayKey()}.json`;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        break;
+      }
+      case 'pickfile': $('#bkFile').click(); break;
+      case 'restoretext':{const v=$('#bkText').value; if(v.trim())restore(v); else alert('請先把備份文字貼在框裡。'); break}
+    }
+  });
+  $(s).addEventListener('change',e=>{
+    if(e.target.id==='stuName')store.set(NAME_KEY,e.target.value.trim().slice(0,30));
+    if(e.target.id==='bkFile'){
+      const f=e.target.files[0]; if(!f)return;
+      const reader=new FileReader(); reader.onload=()=>restore(reader.result); reader.readAsText(f,'utf-8');
+      e.target.value='';
+    }
+  });
+});
+
 /* ========= 出題 ========= */
 function qLadder(c){
   const key='ladder:'+c.id;
@@ -517,6 +826,7 @@ function runQuiz(pane, keys, opts={}){
     if(i>=qs.length){
       pane.innerHTML=`<div class="quiz result"><div class="score">${score} / ${qs.length}</div>
         <p>${score===qs.length?'全對。可以換下一個單元，或再刷一輪鞏固。':'答錯的題目已收進錯題本。'}</p>
+        <p class="goal">${goalLine()}</p>
         <div class="btnrow" style="justify-content:center"><button class="btn" data-act="again">再一輪</button><a class="btn ghost" href="#wrong" style="text-decoration:none">看錯題本</a></div></div>`;
       $('[data-act="again"]',pane).onclick=()=>runQuiz(pane,keys,opts);
       return;
@@ -535,6 +845,7 @@ function runQuiz(pane, keys, opts={}){
       pane.querySelectorAll('.choice').forEach((b,k)=>{b.disabled=true; if(q.choices[k].ok)b.classList.add('right')});
       if(!ok) btn.classList.add('wrong');
       if(ok){score++; if(opts.onCorrect)opts.onCorrect(q.key)} else addWrong(q.key);
+      logAnswer(q.key,ok); renderMast();
       $('.fb',pane).innerHTML=`<div class="feedback ${ok?'ok':'no'}"><b>${ok?'答對了':'再想想'}</b>
         <div class="row" style="padding:0 0 .3rem">${ko(q.answerKo)}${say(q.answerKo)}</div>${esc(q.explain)}</div>
         <div class="btnrow"><button class="btn" data-act="next">${i+1<qs.length?'下一題':'看結果'}</button></div>`;
@@ -599,7 +910,7 @@ function renderWrong(){
 }
 
 /* ========= 路由 ========= */
-const VIEWS=['home','guide','ladder','vocab','banmal','wrong'];
+const VIEWS=['home','guide','ladder','vocab','banmal','wrong','report','backup'];
 let built={};
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home';
@@ -607,6 +918,10 @@ function route(){
   document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(['ladder','vocab','banmal'].includes(v)&&!built[v]){setupModule(v);built[v]=true}
   if(v==='wrong')renderWrong();
+  if(v==='home')renderStudy();
+  if(v==='report'){weekOffset=0;renderReport()}
+  if(v==='backup')renderBackup();
+  renderMast();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
