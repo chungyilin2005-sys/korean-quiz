@@ -14,6 +14,7 @@
 
 ```
 index.html        整個網站（單一檔案：HTML＋CSS＋JS＋題庫資料）
+icon-192.png      加到手機主畫面時的捷徑圖示
 tools/check.mjs   題庫與出題檢查，node tools/check.mjs
 SPEC.md           規格書（需求、功能、資料格式、驗收、分期）
 README.md         給人看的使用與上傳說明
