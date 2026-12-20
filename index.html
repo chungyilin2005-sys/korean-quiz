@@ -12,6 +12,8 @@
 <meta property="og:title" content="說法階梯：韓文敬語｜NoUploadWeb">
 <meta property="og:description" content="同一句話的正式、一般、半語三種說法，練到一看句尾就知道是哪一種。免費、免註冊，資料只存在你自己的瀏覽器。">
 <meta property="og:url" content="https://nouploadweb.com/korean-quiz/">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2c4f8c">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="說法階梯">
@@ -266,6 +268,7 @@ footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font
 .nuw-help ol{padding-left:1.4em;margin:0 0 28px}
 .nuw-help li{margin-bottom:6px}
 .nuw-help p{margin:0 0 6px;opacity:.85}
+.nuw-install{font:inherit;font-weight:600;padding:10px 18px;margin:6px 0 4px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .nuw-code{font-size:12.5px;line-height:1.5;background:rgba(128,128,128,.12);border-radius:8px;padding:10px 12px;margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;text-align:left}
 #v-home .nuw-help{margin-top:32px;padding-left:0;padding-right:0}
 </style>
@@ -278,10 +281,26 @@ footer{max-width:960px;margin:0 auto;padding:0 1rem 2rem;color:var(--muted);font
   <h3>錯題和紀錄存在哪裡？</h3>
   <p>只存在這台裝置的瀏覽器裡。換手機前，先到首頁的「備份／還原紀錄」備份，再到新手機還原。</p>
   <h3>沒有網路可以用嗎？</h3>
-  <p>要有網路才能打開這個網頁。</p>
+  <p>可以。打開過一次之後，網頁會存在手機裡，沒網路也能練。發音用的是手機內建的韓語語音，只要手機裡已經有韓文語音，離線也念得出來。</p>
   <h3>要收費或註冊嗎？</h3>
   <p>免費使用，也不用註冊帳號，用瀏覽器打開就能用。</p>
+  <h2>加到手機主畫面</h2>
+  <p>加到主畫面後，點圖示就能像 App 一樣全螢幕開啟，沒網路也能用。</p>
+  <p><b>iPhone／iPad：</b>用 Safari 開啟本頁，按下方的「分享」按鈕，選「加入主畫面」。主畫面的 App 和 Safari 的紀錄是分開的，可以用「備份／還原紀錄」搬過去。</p>
+  <p><b>Android：</b>用 Chrome 開啟本頁，點右上角選單「⋮」，選「安裝應用程式」或「加到主畫面」。</p>
+  <p><button type="button" class="nuw-install" id="installBtn" hidden>安裝到主畫面</button></p>
 </section>
+<script>
+// 離線：註冊 service worker（只存本工具自己的檔案）
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// 安裝按鈕：瀏覽器可以安裝時（beforeinstallprompt）才顯示，不讓瀏覽器自己跳提示
+(function(){
+  var deferred=null, b=document.getElementById('installBtn');
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(b)b.hidden=false;});
+  addEventListener('appinstalled',function(){if(b)b.hidden=true;});
+  if(b)b.addEventListener('click',function(){if(!deferred)return;var p=deferred;deferred=null;p.prompt();p.userChoice.then(function(){b.hidden=true;});});
+})();
+</script>
   </section>
 
   <!-- GUIDE -->
