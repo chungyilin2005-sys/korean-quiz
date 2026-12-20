@@ -129,3 +129,7 @@ id 由陣列索引自動產生（`L0`、`V3`…）。**在陣列中間插入或�
 - 發音依賴裝置內建語音；部分 Windows 電腦未安裝韓語語音。
 - 錯題「答對一次即移除」，比 vocab-quiz 的連續答對 3 次寬鬆，第二期評估是否改成一致。
 - 待辦項目與第二、三期規劃見 `SPEC.md` 第 9 節。
+
+## NoUploadWeb 共用頁尾（2026-12-20）
+
+網站現在的網址是 https://nouploadweb.com/korean-quiz/（帳號主站掛了自訂網域，舊的 github.io 網址會自動轉過來）。`</body>` 前有 `#nuw-footer` 和 `<script src="/shared/nuw.js" defer>`，會從同網域讀 `/tools.json` 畫出「你可能也會用」。這兩個檔案在 `chungyilin2005-sys.github.io` repo，讀不到時只留一行回首頁連結，不影響本工具。`<head>` 裡另有搜尋與分享用的 description、canonical、og 標記。不要刪掉這些。
